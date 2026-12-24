@@ -1,0 +1,1840 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Nilai Mahasiswa - By:Rizky</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:'Inter',sans-serif;
+    background:radial-gradient(ellipse at top,#1b315c,#080e20 70%);
+    color:#f4f7ff;
+    min-height:100vh;
+    padding:30px 15px;
+}
+
+/* LOGIN DAN DAFTAR AKUN */
+.login-page {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:radial-gradient(ellipse at top,#294a83,#101d3a 55%,#080e20);
+    overflow-y:auto;
+}
+
+.login-page.hidden { display:none; }
+
+.login-box {
+    width:100%;
+    max-width:420px;
+    padding:35px 30px;
+    border:1px solid #405c8c;
+    border-radius:24px;
+    background:linear-gradient(145deg,#1b3158,#0b1530);
+    box-shadow:0 25px 80px #0009;
+    text-align:center;
+    animation:loginAppear .6s ease;
+}
+
+@keyframes loginAppear {
+    from { opacity:0; transform:translateY(25px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.login-icon {
+    width:75px;
+    height:75px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 20px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#3869c5,#9d00ff);
+    font-size:32px;
+    box-shadow:0 10px 30px #3869c566;
+}
+
+.login-box h1 { font-size:26px; margin-bottom:10px; }
+.login-box h1 span { color:#83a8ff; }
+
+.login-description {
+    color:#a1b3d5;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:28px;
+}
+
+.login-form { text-align:left; }
+
+.login-form label {
+    display:block;
+    color:#a9c4ff;
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+.login-input {
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+    background:#0f2040;
+    border:1px solid #405c8c;
+    color:white;
+    border-radius:10px;
+    outline:none;
+    font-family:inherit;
+}
+
+.login-input:focus {
+    border-color:#83a8ff;
+    box-shadow:0 0 0 3px #3869c533;
+}
+
+.password-wrapper { position:relative; }
+
+.password-wrapper .login-input { padding-right:65px; }
+
+.show-password {
+    position:absolute;
+    right:12px;
+    top:13px;
+    border:none;
+    background:transparent;
+    color:#9bb7f5;
+    font-size:10px;
+    cursor:pointer;
+}
+
+.login-button {
+    width:100%;
+    padding:15px;
+    margin-top:8px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(120deg,#3869c5,#9d00ff);
+    color:white;
+    font-weight:800;
+    font-size:12px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.login-button:hover {
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px #3869c566;
+}
+
+.login-switch {
+    display:block;
+    margin-top:18px;
+    background:transparent;
+    border:none;
+    color:#9bb7f5;
+    font-size:11px;
+    cursor:pointer;
+    width:100%;
+}
+
+.login-switch:hover { color:white; text-decoration:underline; }
+
+.login-error {
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:9px;
+    background:#682d3a;
+    color:#ffb8c2;
+    font-size:11px;
+    text-align:center;
+}
+
+.login-success {
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:9px;
+    background:#164b3d;
+    color:#8ff0c7;
+    font-size:11px;
+    text-align:center;
+}
+
+.login-footer {
+    color:#7188b2;
+    font-size:10px;
+    margin-top:25px;
+    line-height:1.8;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display:none;
+    max-width:1100px;
+    margin:auto;
+    padding:22px;
+    border:1px solid #34466c;
+    border-radius:24px;
+    background:linear-gradient(145deg,#14264b,#0b1530);
+    box-shadow:0 25px 80px #0008;
+}
+
+.dashboard.visible { display:block; }
+
+.logout-btn {
+    margin-top:12px;
+    padding:9px 17px;
+    border:1px solid #a94c5c;
+    border-radius:20px;
+    background:#632b3b;
+    color:white;
+    font-size:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.logout-btn:hover { background:#a93243; }
+
+/* HERO */
+.hero {
+    text-align:center;
+    padding:35px 10px;
+    margin-bottom:25px;
+}
+
+.tag {
+    color:#9bb7f5;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.hero h1 {
+    font-size:clamp(25px,5vw,42px);
+    margin:15px 0;
+    line-height:1.3;
+}
+
+.hero h1 span { color:#83a8ff; display:block; }
+
+.hero p {
+    color:#a1b3d5;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.identity {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+}
+
+.identity span {
+    padding:10px 13px;
+    background:#263c66;
+    border-radius:8px;
+    font-size:11px;
+    color:#d4e1ff;
+}
+
+.button-container {
+    display:flex;
+    justify-content:center;
+}
+
+.primary-btn {
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    background:linear-gradient(120deg,#3869c5,#9d00ff);
+    color:white;
+    border-radius:30px;
+    font-weight:700;
+    font-size:12px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.primary-btn:hover { transform:translateY(-3px); }
+
+.edit-dashboard-wrap {
+    display:flex;
+    justify-content:center;
+    margin-top:12px;
+}
+
+.edit-dashboard-btn {
+    padding:6px 11px;
+    border:1px solid #536fa5;
+    background:#20365e;
+    color:#c5d6fa;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.edit-dashboard-btn:hover {
+    background:#3869c5;
+    color:white;
+}
+
+/* STATISTIK */
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:13px;
+    margin-bottom:30px;
+}
+
+.stat-card {
+    background:#1a2d51;
+    border:1px solid #304873;
+    border-radius:14px;
+    padding:20px;
+}
+
+.stat-card small { font-size:11px; color:#94a9d3; }
+
+.stat-card h2 {
+    margin-top:10px;
+    font-size:25px;
+    color:#a9c4ff;
+}
+
+/* JUDUL */
+.course-heading { margin-bottom:20px; }
+.course-heading h2 { font-size:21px; }
+
+.course-heading p {
+    font-size:11px;
+    color:#91a5ce;
+    margin-top:7px;
+}
+
+/* SEMESTER */
+.semester-heading {
+    font-size:13px;
+    color:#a9c4ff;
+    margin-bottom:12px;
+}
+
+.semester-controls {
+    display:grid;
+    grid-template-columns:repeat(8,1fr);
+    gap:8px;
+    margin-bottom:25px;
+}
+
+.semester-controls button,
+.controls button {
+    border:1px solid #3b5079;
+    background:#20365e;
+    color:#b7c8e9;
+    padding:12px 5px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.semester-controls button.active,
+.controls button.active,
+.semester-controls button:hover,
+.controls button:hover {
+    background:#3869c5;
+    color:white;
+    border-color:#7599e9;
+}
+
+/* FILTER */
+.controls {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.controls button { padding:9px 14px; font-size:10px; }
+
+/* TAMBAH MATA KULIAH */
+.add-course-btn {
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    border:1px dashed #7599e9;
+    background:#1b3158;
+    color:#b6cbff;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.25s;
+}
+
+.add-course-btn:hover { background:#294779; }
+
+/* KARTU MATA KULIAH */
+.course-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    transition:opacity .3s ease,transform .3s ease;
+}
+
+.course-grid.changing {
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.course-card {
+    background:linear-gradient(145deg,#203a68,#142747);
+    border:1px solid #344d78;
+    border-radius:16px;
+    padding:18px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.course-card:hover {
+    transform:translateY(-5px);
+    border-color:#7599e9;
+    box-shadow:0 15px 30px #0004;
+}
+
+.course-icon {
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:#304f83;
+    font-size:19px;
+    margin-bottom:13px;
+}
+
+.course-card h3 {
+    font-size:13px;
+    line-height:1.5;
+    margin-bottom:8px;
+}
+
+.course-card p {
+    font-size:10px;
+    color:#91a8d3;
+    margin-bottom:10px;
+}
+
+.course-bottom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:16px;
+}
+
+.course-bottom strong { font-size:23px; color:#b6cbff; }
+
+.grade-badge {
+    background:#294f70;
+    color:#9ce8cb;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:10px;
+}
+
+.status-badge {
+    font-size:10px;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+.status-done { background:#164b3d; color:#8ff0c7; }
+.status-process { background:#55451e; color:#ffda85; }
+
+.course-info {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:16px;
+}
+
+.info-box {
+    background:#0f2040;
+    border-radius:9px;
+    padding:10px;
+}
+
+.info-box small {
+    display:block;
+    font-size:9px;
+    color:#91a8d3;
+    margin-bottom:6px;
+}
+
+.info-box strong { font-size:14px; color:#dce7ff; }
+
+.progress {
+    height:5px;
+    background:#304469;
+    border-radius:10px;
+    margin-top:13px;
+    overflow:hidden;
+}
+
+.progress span {
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#477ce0,#9d9bff);
+    border-radius:10px;
+}
+
+.card-actions {
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.edit-btn,.delete-btn {
+    flex:1;
+    padding:9px;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.edit-btn { background:#3869c5; }
+.delete-btn { background:#a93243; }
+
+.empty {
+    grid-column:1/-1;
+    text-align:center;
+    padding:40px 20px;
+    color:#9eb2d7;
+    background:#172b4d;
+    border-radius:15px;
+    line-height:1.8;
+}
+
+/* RINGKASAN */
+.summary {
+    margin-top:25px;
+    padding:20px;
+    background:#1a2d51;
+    border:1px solid #304873;
+    border-radius:15px;
+}
+
+.summary h3 {
+    font-size:15px;
+    margin-bottom:15px;
+    color:#a9c4ff;
+}
+
+.summary-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.summary-item {
+    background:#102141;
+    padding:14px;
+    border-radius:10px;
+}
+
+.summary-item small {
+    display:block;
+    color:#91a8d3;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.summary-item strong { color:#dce7ff; font-size:18px; }
+
+/* TABEL */
+.table-wrap { overflow-x:auto; margin-top:20px; }
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:550px;
+    font-size:11px;
+}
+
+th,td {
+    padding:12px;
+    border-bottom:1px solid #304469;
+    text-align:center;
+}
+
+th { color:#a9c4ff; background:#172b4d; }
+td { color:#dce7ff; }
+
+/* MODAL */
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:#000b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    overflow-y:auto;
+}
+
+.modal.show { opacity:1; visibility:visible; }
+
+.modal-content {
+    background:#17294a;
+    border:1px solid #405c8c;
+    padding:28px;
+    border-radius:20px;
+    width:100%;
+    max-width:400px;
+    transform:translateY(20px);
+    transition:.3s;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.modal.show .modal-content { transform:translateY(0); }
+.modal-content h2 { font-size:20px; margin-bottom:15px; }
+
+.modal-content p {
+    color:#a7bbdc;
+    font-size:12px;
+    margin:12px 0;
+}
+
+.close-btn {
+    width:100%;
+    margin-top:15px;
+    background:#d74757;
+    border:none;
+    color:white;
+    border-radius:10px;
+    padding:12px;
+    cursor:pointer;
+}
+
+/* FORM INPUT */
+.input-form { display:grid; gap:12px; }
+
+.input-form label {
+    color:#a9c4ff;
+    font-size:11px;
+}
+
+.input-form input {
+    width:100%;
+    padding:12px;
+    background:#0f2040;
+    border:1px solid #405c8c;
+    color:white;
+    border-radius:8px;
+    outline:none;
+    font-family:inherit;
+}
+
+.input-form input:focus { border-color:#7599e9; }
+.input-form input::placeholder { color:#7188b2; }
+
+.save-btn {
+    padding:13px;
+    border:none;
+    background:#3869c5;
+    color:white;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.reset-btn {
+    padding:10px;
+    border:1px solid #536fa5;
+    background:transparent;
+    color:#c5d6fa;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:11px;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:35px 0 15px;
+    color:#7188b2;
+    font-size:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:750px) {
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .semester-controls { grid-template-columns:repeat(4,1fr); }
+}
+
+@media(max-width:480px) {
+    body { padding:12px 8px; }
+    .dashboard { padding:13px; }
+    .course-grid { grid-template-columns:1fr; }
+    .summary-grid { grid-template-columns:repeat(2,1fr); }
+    .stat-card { padding:14px 10px; }
+    .stat-card h2 { font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN DAN DAFTAR -->
+<section class="login-page" id="loginPage">
+    <div class="login-box">
+
+        <div class="login-icon">🎓</div>
+        <h1>MY<span> DASHBOARD</span></h1>
+
+        <p class="login-description" id="authDescription">
+            Selamat datang di Dashboard Akademik Mahasiswa.
+            Silakan masuk menggunakan akun Anda.
+        </p>
+
+        <!-- FORM LOGIN -->
+        <form class="login-form" id="loginForm">
+
+            <label>Username/nim</label>
+            <input type="text" id="loginUsername"
+                class="login-input"
+                placeholder="Masukkan username"
+                autocomplete="username" required>
+
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword"
+                    class="login-input"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password" required>
+                <button type="button" class="show-password"
+                    onclick="togglePassword('loginPassword',this)">LIHAT</button>
+            </div>
+
+            <button type="submit" class="login-button">
+                MASUK KE DASHBOARD →
+            </button>
+        </form>
+
+        <!-- FORM DAFTAR AKUN -->
+        <form class="login-form" id="registerForm" style="display:none;">
+
+            <label>Username Baru</label>
+            <input type="text" id="registerUsername"
+                class="login-input"
+                placeholder="Buat username"
+                autocomplete="username"
+                minlength="3" required>
+
+            <label>Password Baru</label>
+            <div class="password-wrapper">
+                <input type="password" id="registerPassword"
+                    class="login-input"
+                    placeholder="Minimal 6 karakter"
+                    autocomplete="new-password"
+                    minlength="6" required>
+                <button type="button" class="show-password"
+                    onclick="togglePassword('registerPassword',this)">LIHAT</button>
+            </div>
+
+            <label>Konfirmasi Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirmPassword"
+                    class="login-input"
+                    placeholder="Ulangi password"
+                    autocomplete="new-password" required>
+                <button type="button" class="show-password"
+                    onclick="togglePassword('confirmPassword',this)">LIHAT</button>
+            </div>
+
+            <button type="submit" class="login-button">
+                BUAT AKUN BARU →
+            </button>
+        </form>
+
+        <div class="login-error" id="loginError"></div>
+        <div class="login-success" id="loginSuccess"></div>
+
+        <button type="button" class="login-switch"
+            id="authSwitch" onclick="switchAuth()">
+            Buat akun baru
+        </button>
+
+        <div class="login-footer">
+            DASHBOARD AKADEMIK
+            <br>By muh rizky darwis
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<main class="dashboard" id="dashboard">
+
+<section class="hero">
+    <div class="tag">DAFTAR NILAI MAHASISWA</div>
+
+    <h1>
+        <span id="dashboardTitle">Selamat datang</span>
+        <span id="studentName">Mahasiswa</span>
+    </h1>
+
+    <p id="dashboardDescription">Dashboard mahasiswa ---</p>
+    <p id="universityDescription">Universitas ------</p>
+
+    <div class="identity">
+        <span id="studentname">NAMA: ----</span>
+        <span id="studentNim">NIM: -----</span>
+        <span id="studentUniversity">Universitas -----</span>
+    </div>
+
+    <div class="edit-dashboard-wrap">
+        <button class="edit-dashboard-btn" onclick="openDashboardForm()">
+            ⚙ Edit Dashboard
+        </button>
+    </div>
+
+    <div class="button-container">
+        <button class="primary-btn" onclick="scrollCourses()">
+            LIHAT NILAI SAYA →
+        </button>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">
+        KELUAR / LOGOUT
+    </button>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <small>IPK SEMESTER</small>
+        <h2 id="ipk">-</h2>
+    </div>
+    <div class="stat-card">
+        <small>TOTAL MATA KULIAH</small>
+        <h2 id="total">00</h2>
+    </div>
+    <div class="stat-card">
+        <small>MATA KULIAH SELESAI</small>
+        <h2 id="completed">00</h2>
+    </div>
+    <div class="stat-card">
+        <small>TOTAL MUTU</small>
+        <h2 id="totalMutu">0.00</h2>
+    </div>
+</section>
+
+<section id="courses">
+    <div class="course-heading">
+        <h2>Daftar Mata Kuliah</h2>
+        <p>Nilai angka • Nilai huruf • Bobot • Mutu • IPK</p>
+    </div>
+
+    <div class="semester-heading">PILIH SEMESTER</div>
+
+    <div class="semester-controls">
+        <button class="active" onclick="selectSemester(1,this)">Semester 1</button>
+        <button onclick="selectSemester(2,this)">Semester 2</button>
+        <button onclick="selectSemester(3,this)">Semester 3</button>
+        <button onclick="selectSemester(4,this)">Semester 4</button>
+        <button onclick="selectSemester(5,this)">Semester 5</button>
+        <button onclick="selectSemester(6,this)">Semester 6</button>
+        <button onclick="selectSemester(7,this)">Semester 7</button>
+        <button onclick="selectSemester(8,this)">Semester 8</button>
+    </div>
+
+    <div class="controls">
+        <button class="active" onclick="filterCourses('Semua',this)">Semua</button>
+        <button onclick="filterCourses('Selesai',this)">Selesai</button>
+        <button onclick="filterCourses('Proses',this)">Proses</button>
+    </div>
+
+    <button class="add-course-btn" onclick="openAddForm()">
+        + TAMBAH MATA KULIAH SEMESTER INI
+    </button>
+
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="summary">
+        <h3>Rekapitulasi Akademik Semester <span id="summarySemester">1</span></h3>
+
+        <div class="summary-grid">
+            <div class="summary-item"><small>Total SKS Dinilai</small><strong id="totalSks">0</strong></div>
+            <div class="summary-item"><small>Total Mutu</small><strong id="summaryMutu">0.00</strong></div>
+            <div class="summary-item"><small>IPK Semester</small><strong id="summaryIpk">-</strong></div>
+            <div class="summary-item"><small>Mata Kuliah Selesai</small><strong id="summaryDone">0</strong></div>
+            <div class="summary-item"><small>Mata Kuliah Proses</small><strong id="summaryProcess">0</strong></div>
+            <div class="summary-item"><small>Total Mata Kuliah</small><strong id="summaryTotal">0</strong></div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mata Kuliah</th>
+                        <th>SKS</th>
+                        <th>Nilai</th>
+                        <th>Huruf</th>
+                        <th>Bobot</th>
+                        <th>Mutu</th>
+                    </tr>
+                </thead>
+                <tbody id="gradeTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<footer id="dashboardFooter">
+    DASHBOARD AKADEMIK • By Muh rizky darwis
+</footer>
+</main>
+
+<!-- MODAL DETAIL -->
+<div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <h2 id="modalTitle">Detail Mata Kuliah</h2>
+        <div id="modalDetails"></div>
+        <button class="close-btn" onclick="closeModal()">Tutup</button>
+    </div>
+</div>
+
+<!-- MODAL INPUT MATA KULIAH -->
+
+<!-- MODAL INPUT MATA KULIAH -->
+<div class="modal" id="formModal">
+    <div class="modal-content">
+        <h2 id="formTitle">Tambah Mata Kuliah</h2>
+
+        <form class="input-form" id="courseForm">
+
+            <label>Nama Mata Kuliah</label>
+            <input id="inputName" required placeholder="Nama mata kuliah">
+
+            <label>Kode Mata Kuliah</label>
+            <input id="inputCode" required placeholder="Contoh: MK009">
+
+            <label>Emoji Mata Kuliah</label>
+            <input id="inputIcon" type="text" maxlength="16"
+                placeholder=>
+
+            <label>Jumlah SKS</label>
+            <input id="inputSks" type="number" min="1" max="10" required>
+
+            <label>Nilai Angka</label>
+            <input id="inputScore" type="number" min="0" max="100"
+                step="0.01" placeholder="Kosongkan jika belum ada nilai">
+
+            <button class="save-btn" type="submit">
+                SIMPAN MATA KULIAH
+            </button>
+
+            <button type="button" class="close-btn" onclick="closeForm()">
+                BATAL
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- MODAL EDIT DASHBOARD -->
+<div class="modal" id="dashboardModal">
+    <div class="modal-content">
+
+        <h2>⚙ Edit Dashboard</h2>
+        <p>Ubah identitas dan tampilan dashboard mahasiswa.</p>
+
+        <form class="input-form" id="dashboardForm">
+
+            <label>Judul Dashboard</label>
+            <input id="editDashboardTitle" required
+                placeholder="Contoh: Selamat datang">
+
+            <label>Nama Mahasiswa</label>
+            <input id="editStudentName" required
+                placeholder="Nama mahasiswa">
+
+            <label>NIM</label>
+            <input id="editStudentNim" required
+                placeholder="Nomor induk mahasiswa">
+
+            <label>Universitas</label>
+            <input id="editStudentUniversity" required
+                placeholder="Nama universitas">
+
+            <label>Deskripsi Dashboard</label>
+            <input id="editDashboardDescription"
+                placeholder="Deskripsi dashboard">
+
+            <button class="save-btn" type="submit">
+                SIMPAN PERUBAHAN
+            </button>
+
+            <button type="button" class="reset-btn"
+                onclick="resetDashboardSettings()">
+                KEMBALIKAN PENGATURAN AWAL
+            </button>
+
+            <button type="button" class="close-btn"
+                onclick="closeDashboardForm()">
+                BATAL
+            </button>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>
+
+
+<!-- MODAL EDIT DASHBOARD -->
+<div class="modal" id="dashboardModal">
+    <div class="modal-content">
+        <h2>Edit Dashboard</h2>
+        <p>Ubah identitas dan tampilan dashboard mahasiswa.</p>
+
+        <form class="input-form" id="dashboardForm">
+            <label>Judul Dashboard</label>
+            <input id="editDashboardTitle" required placeholder="Contoh: Selamat datang">
+
+            <label>Nama Mahasiswa</label>
+            <input id="editStudentName" required placeholder="Nama mahasiswa">
+
+            <label>NIM</label>
+            <input id="editStudentNim" required placeholder="Nomor induk mahasiswa">
+
+            <label>Universitas</label>
+            <input id="editStudentUniversity" required placeholder="Nama universitas">
+
+            <label>Deskripsi Dashboard</label>
+            <input id="editDashboardDescription" placeholder="Deskripsi dashboard">
+
+            <button class="save-btn" type="submit">SIMPAN PERUBAHAN</button>
+            <button type="button" class="reset-btn" onclick="resetDashboardSettings()">KEMBALIKAN PENGATURAN AWAL</button>
+            <button type="button" class="close-btn" onclick="closeDashboardForm()">BATAL</button>
+        </form>
+    </div>
+</div>
+
+<script>
+
+// ===================================
+// SISTEM AKUN LOGIN DAN REGISTRASI
+// ===================================
+
+const ACCOUNT_KEY = "rizkyAcademicAccounts";
+const SESSION_KEY = "rizkyAcademicSession";
+
+let currentUser = null;
+let authMode = "login";
+
+function loadAccounts() {
+    try {
+        const data = JSON.parse(localStorage.getItem(ACCOUNT_KEY)) || [];
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));
+}
+
+// Membuat akun admin awal
+function initializeAccounts() {
+    const accounts = loadAccounts();
+
+    if (!accounts.some(a => a.username.toLowerCase() === "rizky")) {
+        accounts.push({
+            username: "Iky",
+            password: "22082007",
+            role: "admin"
+        });
+        saveAccounts(accounts);
+    }
+}
+
+initializeAccounts();
+
+function showAuthMessage(type, message) {
+    const error = document.getElementById("loginError");
+    const success = document.getElementById("loginSuccess");
+
+    error.style.display = "none";
+    success.style.display = "none";
+
+    if (type === "error") {
+        error.textContent = message;
+        error.style.display = "block";
+    } else {
+        success.textContent = message;
+        success.style.display = "block";
+    }
+}
+
+function switchAuth() {
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const description = document.getElementById("authDescription");
+    const switchButton = document.getElementById("authSwitch");
+
+    document.getElementById("loginError").style.display = "none";
+    document.getElementById("loginSuccess").style.display = "none";
+
+    if (authMode === "login") {
+        authMode = "register";
+        loginForm.style.display = "none";
+        registerForm.style.display = "block";
+
+        description.textContent =
+            "Silakan buat akun baru untuk menggunakan Dashboard Akademik.";
+
+        switchButton.textContent = "Sudah punya akun? Kembali ke login";
+    } else {
+        authMode = "login";
+        loginForm.style.display = "block";
+        registerForm.style.display = "none";
+
+        description.textContent =
+            "Selamat datang di Dashboard Akademik Mahasiswa. Silakan masuk menggunakan akun Anda.";
+
+        switchButton.textContent = "Belum punya akun? Buat akun baru";
+    }
+}
+
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "SEMBUNYIKAN";
+    } else {
+        input.type = "password";
+        button.textContent = "LIHAT";
+    }
+}
+
+// ===================================
+// REGISTRASI AKUN
+// ===================================
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("registerUsername").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (username.length < 3) {
+        showAuthMessage("error", "Username minimal 3 karakter.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showAuthMessage("error", "Password minimal 6 karakter.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showAuthMessage("error", "Konfirmasi password tidak cocok.");
+        return;
+    }
+
+    const accounts = loadAccounts();
+
+    if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+        showAuthMessage("error", "Username sudah digunakan.");
+        return;
+    }
+
+    accounts.push({
+        username: username,
+        password: password,
+        role: "user"
+    });
+
+    saveAccounts(accounts);
+    this.reset();
+
+    showAuthMessage("success", "Akun berhasil dibuat. Silakan login.");
+
+    setTimeout(() => {
+        if (authMode === "register") switchAuth();
+        document.getElementById("loginUsername").value = username;
+    }, 800);
+});
+
+// ===================================
+// LOGIN
+// ===================================
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const account = loadAccounts().find(a =>
+        a.username.toLowerCase() === username.toLowerCase() &&
+        a.password === password
+    );
+
+    if (!account) {
+        showAuthMessage("error", "Username atau password salah!");
+        return;
+    }
+
+    currentUser = account.username;
+    sessionStorage.setItem(SESSION_KEY, currentUser);
+
+    openDashboard();
+});
+
+// ===================================
+// PENYIMPANAN TERPISAH SETIAP AKUN
+// ===================================
+
+function getUserStorageKey(type) {
+    if (!currentUser) return null;
+
+    const username = encodeURIComponent(currentUser);
+
+    if (type === "settings") {
+        return "rizkyDashboardSettings_" + username;
+    }
+
+    if (type === "courses") {
+        return "rizkyAcademicCourses_" + username;
+    }
+
+    return null;
+}
+
+function openDashboard() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("dashboard").classList.add("visible");
+
+    // Ambil data milik akun yang sedang login
+    loadUserData();
+
+    renderDashboardSettings();
+    renderCourses();
+}
+
+function logout() {
+    if (!confirm("Apakah Anda yakin ingin keluar dari dashboard?")) return;
+
+    sessionStorage.removeItem(SESSION_KEY);
+    currentUser = null;
+
+    document.getElementById("dashboard").classList.remove("visible");
+    document.getElementById("loginPage").classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+    document.getElementById("loginError").style.display = "none";
+    document.getElementById("loginSuccess").style.display = "none";
+
+    authMode = "login";
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("registerForm").style.display = "none";
+
+    document.getElementById("authDescription").textContent =
+        "Selamat datang di Dashboard Akademik Mahasiswa. Silakan masuk menggunakan akun Anda.";
+
+    document.getElementById("authSwitch").textContent =
+        "Belum punya akun? Buat akun baru";
+}
+
+// ===================================
+// PENGATURAN DASHBOARD
+// ===================================
+
+const defaultSettings = {
+    title: "Selamat datang",
+    name: "----",
+    nim: "----",
+    university: "Universitas ----",
+    description: "Dashboard mahasiswa ----"
+};
+
+let dashboardSettings = {...defaultSettings};
+
+function loadDashboardSettings() {
+    const key = getUserStorageKey("settings");
+
+    try {
+        const saved = key ? localStorage.getItem(key) : null;
+        return saved
+            ? {...defaultSettings, ...JSON.parse(saved)}
+            : {...defaultSettings};
+    } catch {
+        return {...defaultSettings};
+    }
+}
+
+function saveDashboardSettings() {
+    const key = getUserStorageKey("settings");
+    if (!key) return;
+
+    localStorage.setItem(key, JSON.stringify(dashboardSettings));
+}
+
+function renderDashboardSettings() {
+    document.getElementById("dashboardTitle").textContent = dashboardSettings.title;
+    document.getElementById("studentName").textContent = dashboardSettings.name;
+    document.getElementById("studentname").textContent = "NAMA: " + dashboardSettings.name;
+    document.getElementById("studentNim").textContent = "NIM: " + dashboardSettings.nim;
+    document.getElementById("studentUniversity").textContent = dashboardSettings.university;
+    document.getElementById("universityDescription").textContent =
+        dashboardSettings.university + ".";
+    document.getElementById("dashboardDescription").textContent =
+        dashboardSettings.description;
+
+    document.getElementById("dashboardFooter").textContent =
+        "DASHBOARD AKADEMIK © 2026 • " + dashboardSettings.university;
+
+    document.title = "Dashboard Nilai Mahasiswa - " + dashboardSettings.name;
+}
+
+function openDashboardForm() {
+    document.getElementById("editDashboardTitle").value = dashboardSettings.title;
+    document.getElementById("editStudentName").value = dashboardSettings.name;
+    document.getElementById("editStudentNim").value = dashboardSettings.nim;
+    document.getElementById("editStudentUniversity").value = dashboardSettings.university;
+    document.getElementById("editDashboardDescription").value =
+        dashboardSettings.description;
+
+    document.getElementById("dashboardModal").classList.add("show");
+}
+
+function closeDashboardForm() {
+    document.getElementById("dashboardModal").classList.remove("show");
+}
+
+document.getElementById("dashboardForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    dashboardSettings = {
+        title: document.getElementById("editDashboardTitle").value.trim(),
+        name: document.getElementById("editStudentName").value.trim(),
+        nim: document.getElementById("editStudentNim").value.trim(),
+        university: document.getElementById("editStudentUniversity").value.trim(),
+        description: document.getElementById("editDashboardDescription").value.trim()
+    };
+
+    if (!dashboardSettings.title || !dashboardSettings.name ||
+        !dashboardSettings.nim || !dashboardSettings.university) {
+        alert("Judul, nama, NIM, dan universitas wajib diisi.");
+        return;
+    }
+
+    saveDashboardSettings();
+    renderDashboardSettings();
+    closeDashboardForm();
+});
+
+function resetDashboardSettings() {
+    if (!confirm("Kembalikan identitas dashboard akun ini ke pengaturan awal?")) return;
+
+    dashboardSettings = {...defaultSettings};
+    saveDashboardSettings();
+    renderDashboardSettings();
+    closeDashboardForm();
+}
+
+// ===================================
+// DATA AWAL MATA KULIAH
+// ===================================
+
+const initialCourses = [
+    {name:"Dasar-dasar Pemrograman",code:"MK001",semester:1,sks:3,score:67.5,icon:"💻"},
+    {name:"Pengantar Sistem dan Teknologi Informasi",code:"MK002",semester:1,sks:3,score:92,icon:"🌐"},
+    {name:"Arsitektur & Organisasi Komputer",code:"MK003",semester:1,sks:2,score:null,icon:"🖥️"},
+    {name:"Matematika Dasar",code:"MK004",semester:1,sks:3,score:null,icon:"📐"},
+    {name:"Fisika Elektronika",code:"MK005",semester:1,sks:3,score:null,icon:"⚡"},
+    {name:"Agama Islam",code:"MK006",semester:1,sks:2,score:null,icon:"🌙"},
+    {name:"Pendidikan Kewarganegaraan",code:"MK007",semester:1,sks:2,score:86,icon:"🇮🇩"},
+    {name:"Wawasan Sosial Budaya dan IPTEKS",code:"MK008",semester:1,sks:2,score:85,icon:"🌍"}
+];
+
+let courses = [];
+
+function loadCourses() {
+    const key = getUserStorageKey("courses");
+
+    try {
+        const saved = key ? localStorage.getItem(key) : null;
+        if (!saved) return initialCourses.map(c => ({...c}));
+
+        const data = JSON.parse(saved);
+        return Array.isArray(data) ? data : initialCourses.map(c => ({...c}));
+    } catch {
+        return initialCourses.map(c => ({...c}));
+    }
+}
+
+function saveCourses() {
+    const key = getUserStorageKey("courses");
+    if (!key) return;
+
+    localStorage.setItem(key, JSON.stringify(courses));
+}
+
+// Memuat data khusus akun yang sedang login
+function loadUserData() {
+    dashboardSettings = loadDashboardSettings();
+    courses = loadCourses();
+
+    currentSemester = 1;
+    currentStatus = "Semua";
+    editingCode = null;
+
+    document.querySelectorAll(".semester-controls button").forEach((b, i) => {
+        b.classList.toggle("active", i === 0);
+    });
+
+    document.querySelectorAll(".controls button").forEach((b, i) => {
+        b.classList.toggle("active", i === 0);
+    });
+}
+
+// ===================================
+// VARIABEL DASHBOARD
+// ===================================
+
+let currentSemester = 1;
+let currentStatus = "Semua";
+let editingCode = null;
+
+const grid = document.getElementById("courseGrid");
+
+// ===================================
+// KONVERSI NILAI
+// ===================================
+
+function getGrade(score) {
+    if (score === null || score === undefined) return "-";
+    if (score >= 85) return "A";
+    if (score >= 80) return "A-";
+    if (score >= 75) return "B+";
+    if (score >= 70) return "B";
+    if (score >= 65) return "B-";
+    if (score >= 60) return "C+";
+    if (score >= 55) return "C";
+    if (score >= 40) return "D";
+    return "E";
+}
+
+function getWeight(grade) {
+    const weights = {
+        "A":4.00, "A-":3.75, "B+":3.50, "B":3.00,
+        "B-":2.75, "C+":2.50, "C":2.00, "D":1.00, "E":0.00
+    };
+
+    return weights[grade] ?? 0;
+}
+
+function getMutu(course) {
+    if (course.score === null || course.score === undefined) return 0;
+    return course.sks * getWeight(getGrade(course.score));
+}
+
+// ===================================
+// HITUNG STATISTIK SEMESTER
+// ===================================
+
+function getSemesterStats(semester) {
+    const data = courses.filter(c => c.semester === semester);
+    const done = data.filter(c => c.score !== null && c.score !== undefined);
+
+    const totalSks = done.reduce((sum, c) => sum + c.sks, 0);
+    const totalMutu = done.reduce((sum, c) => sum + getMutu(c), 0);
+    const ipk = totalSks > 0 ? totalMutu / totalSks : 0;
+
+    return {
+        total: data.length,
+        completed: done.length,
+        process: data.length - done.length,
+        totalSks,
+        totalMutu,
+        ipk
+    };
+}
+
+function renderStats() {
+    const s = getSemesterStats(currentSemester);
+
+    document.getElementById("ipk").textContent =
+        s.totalSks ? s.ipk.toFixed(2) : "-";
+    document.getElementById("total").textContent =
+        String(s.total).padStart(2, "0");
+    document.getElementById("completed").textContent =
+        String(s.completed).padStart(2, "0");
+    document.getElementById("totalMutu").textContent = s.totalMutu.toFixed(2);
+
+    document.getElementById("summarySemester").textContent = currentSemester;
+    document.getElementById("totalSks").textContent = s.totalSks;
+    document.getElementById("summaryMutu").textContent = s.totalMutu.toFixed(2);
+    document.getElementById("summaryIpk").textContent =
+        s.totalSks ? s.ipk.toFixed(2) : "-";
+    document.getElementById("summaryDone").textContent = s.completed;
+    document.getElementById("summaryProcess").textContent = s.process;
+    document.getElementById("summaryTotal").textContent = s.total;
+}
+
+// ===================================
+// KEAMANAN TEKS
+// ===================================
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[ch]);
+}
+
+// ===================================
+// TAMPILKAN MATA KULIAH
+// ===================================
+
+function renderCourses() {
+    const data = courses.filter(c => {
+        const sameSemester = c.semester === currentSemester;
+        const done = c.score !== null && c.score !== undefined;
+
+        const matchStatus =
+            currentStatus === "Semua" ||
+            (currentStatus === "Selesai" && done) ||
+            (currentStatus === "Proses" && !done);
+
+        return sameSemester && matchStatus;
+    });
+
+    if (data.length === 0) {
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>Belum Ada Mata Kuliah</h3>
+                <p>Tambahkan mata kuliah untuk Semester ${currentSemester}.</p>
+            </div>`;
+    } else {
+        grid.innerHTML = data.map(c => {
+            const done = c.score !== null && c.score !== undefined;
+            const grade = getGrade(c.score);
+            const weight = done ? getWeight(grade) : 0;
+            const mutu = getMutu(c);
+            const safeCode = escapeHTML(c.code);
+
+            return `
+                <div class="course-card" onclick="showDetail('${safeCode}')">
+                    <div class="course-icon">${escapeHTML(c.icon || "📚")}</div>
+                    <h3>${escapeHTML(c.name)}</h3>
+                    <p>${safeCode} • ${c.sks} SKS</p>
+                    <span class="status-badge ${done ? "status-done" : "status-process"}">
+                        ${done ? "✓ Selesai" : "⏳ Proses"}
+                    </span>
+                    <div class="course-bottom">
+                        <strong>${done ? c.score : "--"}</strong>
+                        <span class="grade-badge">${done ? grade : "Belum dinilai"}</span>
+                    </div>
+                    <div class="course-info">
+                        <div class="info-box"><small>Bobot</small><strong>${done ? weight.toFixed(2) : "-"}</strong></div>
+                        <div class="info-box"><small>Mutu</small><strong>${done ? mutu.toFixed(2) : "-"}</strong></div>
+                        <div class="info-box"><small>SKS</small><strong>${c.sks}</strong></div>
+                    </div>
+                    <div class="progress">
+                        <span style="width:${done ? Math.max(0, Math.min(100, c.score)) : 0}%"></span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="edit-btn" onclick="event.stopPropagation();editCourse('${safeCode}')">EDIT</button>
+                        <button class="delete-btn" onclick="event.stopPropagation();deleteCourse('${safeCode}')">HAPUS</button>
+                    </div>
+                </div>`;
+        }).join("");
+    }
+
+    renderStats();
+    renderTable();
+}
+
+// ===================================
+// TABEL NILAI
+// ===================================
+
+function renderTable() {
+    const data = courses.filter(c => c.semester === currentSemester);
+    const table = document.getElementById("gradeTable");
+
+    if (!data.length) {
+        table.innerHTML = `<tr><td colspan="6">Belum ada data.</td></tr>`;
+        return;
+    }
+
+    table.innerHTML = data.map(c => {
+        const done = c.score !== null && c.score !== undefined;
+        const grade = getGrade(c.score);
+        const weight = done ? getWeight(grade) : 0;
+
+        return `
+            <tr>
+                <td>${escapeHTML(c.name)}</td>
+                <td>${c.sks}</td>
+                <td>${done ? c.score : "-"}</td>
+                <td>${done ? grade : "-"}</td>
+                <td>${done ? weight.toFixed(2) : "-"}</td>
+                <td>${done ? getMutu(c).toFixed(2) : "-"}</td>
+            </tr>`;
+    }).join("");
+}
+
+// ===================================
+// PINDAH SEMESTER
+// ===================================
+
+function selectSemester(semester, button) {
+    if (currentSemester === semester) return;
+
+    currentSemester = semester;
+    currentStatus = "Semua";
+
+    document.querySelectorAll(".semester-controls button")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".controls button")
+        .forEach(b => b.classList.remove("active"));
+
+    document.querySelector(".controls button").classList.add("active");
+
+    grid.classList.add("changing");
+
+    setTimeout(() => {
+        renderCourses();
+        grid.classList.remove("changing");
+    }, 300);
+}
+
+// ===================================
+// FILTER STATUS
+// ===================================
+
+function filterCourses(status, button) {
+    currentStatus = status;
+
+    document.querySelectorAll(".controls button")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    grid.classList.add("changing");
+
+    setTimeout(() => {
+        renderCourses();
+        grid.classList.remove("changing");
+    }, 200);
+}
+
+// ===================================
+// FORM MATA KULIAH
+// ===================================
+
+function openAddForm() {
+    editingCode = null;
+
+    document.getElementById("formTitle").textContent =
+        "Tambah Mata Kuliah Semester " + currentSemester;
+
+    document.getElementById("courseForm").reset();
+    document.getElementById("formModal").classList.add("show");
+}
+
+function closeForm() {
+    document.getElementById("formModal").classList.remove("show");
+}
+
+// ===================================
+// SIMPAN MATA KULIAH
+// ===================================
+
+document.getElementById("courseForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("inputName").value.trim();
+    const code = document.getElementById("inputCode").value.trim();
+    const sks = Number(document.getElementById("inputSks").value);
+    const scoreInput = document.getElementById("inputScore").value;
+    const score = scoreInput.trim() === "" ? null : Number(scoreInput);
+
+    // Emoji yang diketik pengguna
+    const iconInput = document.getElementById("inputIcon").value.trim();
+    const icon = iconInput || "📚";
+
+    if (!name || !code || !Number.isInteger(sks) || sks < 1 || sks > 10) {
+        alert("Periksa kembali nama, kode, dan SKS.");
+        return;
+    }
+
+    if (score !== null && (!Number.isFinite(score) || score < 0 || score > 100)) {
+        alert("Nilai harus antara 0 sampai 100.");
+        return;
+    }
+
+    const duplicate = courses.some(c =>
+        c.code.toLowerCase() === code.toLowerCase() &&
+        c.code !== editingCode
+    );
+
+    if (duplicate) {
+        alert("Kode mata kuliah sudah digunakan.");
+        return;
+    }
+
+    if (editingCode) {
+        const index = courses.findIndex(c => c.code === editingCode);
+
+        if (index !== -1) {
+            courses[index] = {
+                ...courses[index],
+                name,
+                code,
+                sks,
+                score,
+                icon
+            };
+        }
+    } else {
+        courses.push({
+            name,
+            code,
+            semester: currentSemester,
+            sks,
+            score,
+            icon
+        });
+    }
+
+    saveCourses();
+    closeForm();
+    renderCourses();
+});
+
+
+// ===================================
+// EDIT MATA KULIAH
+// ===================================
+function editCourse(code) {
+    const c = courses.find(c => c.code === code);
+    if (!c) return;
+
+    editingCode = code;
+
+    document.getElementById("formTitle").textContent = "Edit Mata Kuliah";
+    document.getElementById("inputName").value = c.name;
+    document.getElementById("inputCode").value = c.code;
+    document.getElementById("inputIcon").value = c.icon || "📚";
+    document.getElementById("inputSks").value = c.sks;
+    document.getElementById("inputScore").value =
+        c.score === null ? "" : c.score;
+
+    document.getElementById("formModal").classList.add("show");
+}
+
+
+// ===================================
+// HAPUS MATA KULIAH
+// ===================================
+
+function deleteCourse(code) {
+    if (!confirm("Yakin ingin menghapus mata kuliah ini?")) return;
+
+    courses = courses.filter(c => c.code !== code);
+    saveCourses();
+    renderCourses();
+}
+
+// ===================================
+// DETAIL MATA KULIAH
+// ===================================
+
+function showDetail(code) {
+    const c = courses.find(c => c.code === code);
+    if (!c) return;
+
+    const done = c.score !== null && c.score !== undefined;
+    const grade = getGrade(c.score);
+
+    document.getElementById("modalTitle").textContent = c.name;
+
+    document.getElementById("modalDetails").innerHTML = `
+        <p>Kode: <b>${escapeHTML(c.code)}</b></p>
+        <p>Semester: <b>${c.semester}</b></p>
+        <p>SKS: <b>${c.sks}</b></p>
+        <p>Nilai Angka: <b>${done ? c.score : "Belum tersedia"}</b></p>
+        <p>Nilai Huruf: <b>${done ? grade : "-"}</b></p>
+        <p>Bobot: <b>${done ? getWeight(grade).toFixed(2) : "-"}</b></p>
+        <p>Mutu: <b>${done ? getMutu(c).toFixed(2) : "-"}</b></p>
+        <p>Status: <b>${done ? "Selesai" : "Proses"}</b></p>`;
+
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+
+function closeOutside(event) {
+    if (event.target.id === "modal") closeModal();
+}
+
+// ===================================
+// SCROLL
+// ===================================
+
+function scrollCourses() {
+    document.getElementById("courses").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// ===================================
+// CEK SESI SAAT HALAMAN DIBUKA
+// ===================================
+
+const savedSession = sessionStorage.getItem(SESSION_KEY);
+
+if (savedSession && loadAccounts().some(a => a.username === savedSession)) {
+    currentUser = savedSession;
+    openDashboard();
+} else {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("dashboard").classList.remove("visible");
+}
+
+</script>
+</body>
+</html>
